@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NW London Community Calendar</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin:0; font-family: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,sans-serif; background:#f5f5f8; }
+    header { position:relative; padding:1.1rem 1.25rem .9rem; background:linear-gradient(120deg,#5b4b8a,#7d5fc5); color:#fff; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+    h1 { margin:.25rem 0; font-size:clamp(1.6rem,4vw,2.2rem); letter-spacing:.5px; }
+    .submit-btn { background:#ffffff18; color:#fff; backdrop-filter:blur(4px); padding:.6rem 1rem; border:1px solid #ffffff55; border-radius:8px; font-weight:600; cursor:pointer; transition:.25s; text-decoration:none; }
+    .submit-btn:hover { background:#fff; color:#5b4b8a; }
+    .calendar-wrapper { max-width:1100px; margin:1.25rem auto 2rem; padding:0 1rem 2rem; }
+    .embed-frame { width:100%; border:0; background:#fff; box-shadow:0 4px 16px -6px rgba(0,0,0,.15); border-radius:12px; overflow:hidden; }
+    .note { font-size:.75rem; text-align:center; margin-top:.75rem; color:#555; }
+    @media (max-width:700px){ .embed-frame { height:750px; }
+      header { flex-direction:column; align-items:flex-start; }
+      .submit-btn { align-self:flex-end; margin-top:.5rem; }
+    }
+    /* Google Form Popup */
+    .popup-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.55); display:flex; align-items:flex-start; justify-content:center; padding:4vh 1rem; z-index:1000; overflow:auto; }
+    .popup { background:#fff; color:#222; width:100%; max-width:900px; border-radius:14px; box-shadow:0 10px 28px -6px rgba(0,0,0,.35); padding:0; display:flex; flex-direction:column; }
+    .popup-header { display:flex; align-items:center; justify-content:space-between; padding:.75rem 1rem; border-bottom:1px solid #e2e2e6; background:#fafafa; }
+    .popup-header h2 { margin:0; font-size:1.1rem; font-weight:600; }
+    .close-btn { background:none; border:none; font-size:1.25rem; line-height:1; cursor:pointer; color:#555; padding:.25rem .5rem; }
+    .close-btn:hover { color:#000; }
+    .popup iframe { width:100%; height:780px; border:0; }
+    .hidden { display:none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>NW London Community Calendar</h1>
+    <div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;">
+      <button id="openFormPopup" class="submit-btn" type="button">Submit New Event</button>
+    </div>
+  </header>
+  <div class="calendar-wrapper">
+    <iframe
+      class="embed-frame"
+      src="https://calendar.google.com/calendar/embed?src=142f23cd1d3254840e13c875d6d0103d5e2299b4f7c18c439aa4950399b65d7a%40group.calendar.google.com&ctz=Europe/London&mode=MONTH&showPrint=0&showCalendars=0"
+      style="height:800px"
+      frameborder="0"
+      scrolling="no"
+      title="Community Calendar"
+    ></iframe>
+  </div>
+  <!-- Google Form Popup -->
+  <div id="formPopup" class="popup-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="formPopupTitle">
+    <div class="popup">
+      <div class="popup-header">
+        <h2 id="formPopupTitle">Submit New Event</h2>
+        <button class="close-btn" id="closeFormPopup" aria-label="Close">×</button>
+      </div>
+      <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSc-IHLt_FwZjwdeUhDFbQEuxGqHqRrJS3CPevMgmRYtcOTNPg/viewform?embedded=true" title="Event Submission Form" loading="lazy"></iframe>
+    </div>
+  </div>
+  <script>
+    const popup = document.getElementById('formPopup');
+    const openPopupBtn = document.getElementById('openFormPopup');
+    const closePopupBtn = document.getElementById('closeFormPopup');
+    function openPopup(){ popup.classList.remove('hidden'); document.body.style.overflow='hidden'; }
+    function closePopup(){ popup.classList.add('hidden'); document.body.style.overflow='auto'; }
+    openPopupBtn.addEventListener('click', openPopup);
+    closePopupBtn.addEventListener('click', closePopup);
+    popup.addEventListener('click', e => { if(e.target === popup) closePopup(); });
+    document.addEventListener('keydown', e => { if(e.key==='Escape' && !popup.classList.contains('hidden')) closePopup(); });
+  </script>
+</body>
+</html>
